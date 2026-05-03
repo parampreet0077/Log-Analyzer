@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Log Analyzer Platform — Real-time cybersecurity threat detection. Detect brute force, SQL injection, port scans, and more from raw system logs." />
+  <title>Log Analyzer Platform | Cybersecurity Threat Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ▓▓▓▓ NAVBAR ▓▓▓▓ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" id="nav-logo-link">
+      <span class="shield">🛡</span> LOG.ANALYZER
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#hero"     id="nav-home">Home</a></li>
+      <li><a href="#guide"    id="nav-guide">User Guide</a></li>
+      <li><a href="#analyzer" id="nav-analyzer">Analyzer</a></li>
+      <li><a href="#solution" id="nav-solution">Solution</a></li>
+      <li><a href="#about"    id="nav-about">About</a></li>
+      <li><a href="#contact"  id="nav-contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" id="hamburger-btn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <!-- Mobile nav -->
+  <div class="nav-mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="#hero"     id="mnav-home">Home</a>
+    <a href="#guide"    id="mnav-guide">User Guide</a>
+    <a href="#analyzer" id="mnav-analyzer">Analyzer</a>
+    <a href="#solution" id="mnav-solution">Solution</a>
+    <a href="#about"    id="mnav-about">About</a>
+    <a href="#contact"  id="mnav-contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ▓▓▓▓ HERO ▓▓▓▓ -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-particles" aria-hidden="true"></div>
+
+  <span class="hero-tag" aria-hidden="true">▶ CYBERSECURITY INTELLIGENCE PLATFORM</span>
+
+  <h1 id="hero-title">LOG ANALYZER PLATFORM</h1>
+  <p id="hero-subtitle" aria-label="Real-time Threat Detection & Log Intelligence"></p>
+
+  <div class="hero-cta">
+    <a href="#analyzer" class="btn-neon" id="cta-analyze-btn">⚡ START ANALYZING</a>
+    <a href="#guide"    class="btn-outline" id="cta-guide-btn">📖 How It Works</a>
+  </div>
+
+  <div class="scroll-hint" role="button" tabindex="0" aria-label="Scroll down">
+    <span class="scroll-arrow">▼</span>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ▓▓▓▓ USER GUIDE ▓▓▓▓ -->
+<section id="guide" class="section" aria-labelledby="guide-title">
+  <div class="container">
+    <div class="title-accent">
+      <p class="section-label">// USER GUIDE</p>
+      <h2 class="section-title" id="guide-title">How to Use the <span>Analyzer</span></h2>
+    </div>
+
+    <div class="guide-grid">
+      <!-- Step 1 -->
+      <div class="guide-card" id="guide-card-1">
+        <span class="step-watermark" aria-hidden="true">1</span>
+        <span class="guide-icon" aria-hidden="true">📋</span>
+        <h3>Step 1: Copy Logs</h3>
+        <p>Copy raw logs from your terminal, server dashboard, or authentication files like <code>/var/log/auth.log</code>.</p>
+      </div>
+      <!-- Step 2 -->
+      <div class="guide-card" id="guide-card-2">
+        <span class="step-watermark" aria-hidden="true">2</span>
+        <span class="guide-icon" aria-hidden="true">📤</span>
+        <h3>Step 2: Paste or Upload</h3>
+        <p>Paste log content directly into the text area or upload a <strong>.log</strong> / <strong>.txt</strong> file (max 2MB).</p>
+      </div>
+      <!-- Step 3 -->
+      <div class="guide-card" id="guide-card-3">
+        <span class="step-watermark" aria-hidden="true">3</span>
+        <span class="guide-icon" aria-hidden="true">🔍</span>
+        <h3>Step 3: Click Analyze</h3>
+        <p>Hit the <strong>ANALYZE LOGS</strong> button to run our multi-rule threat detection engine against your data.</p>
+      </div>
+      <!-- Step 4 -->
+      <div class="guide-card" id="guide-card-4">
+        <span class="step-watermark" aria-hidden="true">4</span>
+        <span class="guide-icon" aria-hidden="true">📊</span>
+        <h3>Step 4: View Results</h3>
+        <p>See a color-coded threat report with IP addresses, attack classifications, and severity levels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▓▓▓▓ ANALYZER ▓▓▓▓ -->
+<section id="analyzer" class="section" aria-labelledby="analyzer-title">
+  <div class="container">
+    <div class="title-accent">
+      <p class="section-label">// THREAT DETECTION ENGINE</p>
+      <h2 class="section-title" id="analyzer-title" style="color:var(--neon-green);">Threat Detection <span>Engine</span></h2>
+    </div>
+    <p class="section-sub" style="color:var(--text-dim);font-size:1rem;margin-bottom:2rem;">
+      Paste log data or upload a file to begin real-time threat analysis.
+    </p>
+
+    <div class="analyzer-grid">
+      <!-- LEFT: Textarea -->
+      <div class="textarea-panel">
+        <div class="textarea-panel-header">
+          <span>▶ PASTE LOG DATA</span>
+          <button class="btn-outline" id="clear-btn" aria-label="Clear log textarea">✕ CLEAR</button>
+        </div>
+        <textarea
+          id="log-textarea"
+          name="log_text"
+          rows="18"
+          aria-label="Log input textarea"
+          placeholder="Paste your system logs here...
+Example: Jun 12 03:45:01 server sshd[1234]: Failed password for root from 192.168.1.105 port 22"
+        >Jun 12 03:21:01 server sshd[1100]: Failed password for root from 45.33.32.156 port 22 ssh2
+Jun 12 03:21:03 server sshd[1101]: Failed password for root from 45.33.32.156 port 22 ssh2
+Jun 12 03:21:05 server sshd[1102]: Failed password for admin from 45.33.32.156 port 22 ssh2
+Jun 12 03:21:07 server sshd[1103]: Failed password for root from 45.33.32.156 port 22 ssh2
+Jun 12 03:21:09 server sshd[1104]: Failed password for root from 45.33.32.156 port 22 ssh2
+Jun 12 03:21:11 server sshd[1105]: Failed password for root from 45.33.32.156 port 22 ssh2
+Jun 12 03:22:14 server sshd[1200]: Accepted password for deploy from 192.168.1.50 port 22 ssh2
+Jun 12 03:25:01 server sshd[1300]: Failed password for invalid user test from 203.0.113.42 port 22
+Jun 12 03:26:44 server sshd[1400]: Accepted password for john from 87.65.43.21 port 22 ssh2
+Jun 12 03:27:10 server apache2[2200]: GET /index.php?id=1 UNION SELECT username,password FROM users-- HTTP/1.1 200
+Jun 12 03:29:01 server sshd[1500]: session opened for user root by (uid=0)
+Jun 12 03:30:00 server kernel: Firewall: IN=eth0 SRC=10.0.0.5 DST=10.0.0.1 PROTO=TCP -- normal packet</textarea>
+        <div class="char-counter">
+          <span id="char-count">0</span> characters
+        </div>
+      </div>
+
+      <!-- RIGHT: Upload -->
+      <div class="upload-panel">
+        <div id="drop-zone" role="button" tabindex="0" aria-label="File drop zone — drop .log or .txt file here">
+          <span class="drop-icon" aria-hidden="true">📁</span>
+          <span class="drop-text">Drop .log or .txt file here</span>
+          <span class="drop-sub">Max 2MB supported</span>
+        </div>
+
+        <div class="or-divider">OR</div>
+
+        <label for="file-input" class="file-input-label">📂 BROWSE FILE</label>
+        <input type="file" id="file-input" name="log_file" accept=".log,.txt" aria-label="Upload log file" />
+        <p id="file-name-display" aria-live="polite"></p>
+
+        <div style="text-align:center;margin-top:1rem;color:var(--text-dim);font-size:0.82rem;font-family:'Share Tech Mono',monospace;line-height:1.7">
+          <span style="color:var(--neon-green);">Supported Formats</span><br/>
+          .log &nbsp;•&nbsp; .txt<br/>
+          <span style="color:var(--text-dim);font-size:0.75rem;">SSH Auth · Apache · Syslog · Firewall</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYZE BUTTON -->
+    <div class="analyze-bar" style="margin-top:1.5rem;">
+      <button class="btn-neon" id="analyze-btn" aria-label="Analyze logs">
+        <div class="spinner" aria-hidden="true"></div>
+        <span class="btn-text">⚡ ANALYZE LOGS</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ▓▓▓▓ RESULTS ▓▓▓▓ -->
+<section id="results" aria-labelledby="results-title" aria-live="polite">
+  <div class="container">
+    <div class="title-accent" style="margin-bottom:2rem;">
+      <p class="section-label">// ANALYSIS OUTPUT</p>
+      <h2 class="section-title" id="results-title">Threat Detection <span>Report</span></h2>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar" role="region" aria-label="Analysis statistics">
+      <div class="stat-card blue" id="stat-card-total">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Lines Scanned</div>
+      </div>
+      <div class="stat-card red" id="stat-card-critical">
+        <div class="stat-value" id="stat-critical">0</div>
+        <div class="stat-label">Critical Threats</div>
+      </div>
+      <div class="stat-card yellow" id="stat-card-suspicious">
+        <div class="stat-value" id="stat-suspicious">0</div>
+        <div class="stat-label">Suspicious Events</div>
+      </div>
+      <div class="stat-card green" id="stat-card-normal">
+        <div class="stat-value" id="stat-normal">0</div>
+        <div class="stat-label">Normal Activity</div>
+      </div>
+    </div>
+
+    <!-- Two-panel results -->
+    <div class="results-grid">
+      <!-- Suspicious -->
+      <div class="results-panel panel-suspicious" role="region" aria-label="Suspicious activity events">
+        <div class="results-panel-header">
+          <span>⚠ SUSPICIOUS ACTIVITY</span>
+          <span id="suspicious-count" style="font-size:0.8rem;opacity:0.7;"></span>
+        </div>
+        <div id="suspicious-list"></div>
+      </div>
+
+      <!-- Normal -->
+      <div class="results-panel panel-normal" role="region" aria-label="Normal activity events">
+        <div class="results-panel-header">
+          <span>✅ NORMAL ACTIVITY</span>
+          <span id="normal-count" style="font-size:0.8rem;opacity:0.7;"></span>
+        </div>
+        <div id="normal-list"></div>
+        <button class="btn-outline show-all-btn" id="show-all-normal" style="display:none;" aria-label="Show all normal events">
+          SHOW ALL NORMAL EVENTS
+        </button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="results-actions">
+      <button class="btn-neon" id="download-report-btn" aria-label="Download analysis report">📥 DOWNLOAD REPORT</button>
+      <button class="btn-outline" id="analyze-again-btn" aria-label="Analyze another log">🔁 ANALYZE AGAIN</button>
+    </div>
+  </div>
+</section>
+
+<!-- ▓▓▓▓ SOLUTION ▓▓▓▓ -->
+<section id="solution" class="section" aria-labelledby="solution-title">
+  <div class="container">
+    <div class="title-accent">
+      <p class="section-label">// SOLUTION</p>
+      <h2 class="section-title" id="solution-title">Why Log Analysis <span>Matters</span></h2>
+    </div>
+
+    <div class="solution-grid">
+      <div class="solution-card" id="solution-card-1">
+        <span class="solution-icon" aria-hidden="true">🔎</span>
+        <h3>What is Log Analysis?</h3>
+        <p>Logs are timestamped records of every system event — logins, errors, network packets, and more. Analyzing them reveals security breaches, unauthorized access attempts, and behavioral anomalies <em>before</em> they cause lasting damage.</p>
+      </div>
+      <div class="solution-card" id="solution-card-2">
+        <span class="solution-icon" aria-hidden="true">🧠</span>
+        <h3>How Attacks Are Detected?</h3>
+        <p>Our engine uses multi-rule pattern matching on known attack signatures — IP frequency analysis for brute-force, regex detection for SQL injection, and behavioral anomaly detection for unusual login patterns and port scanning activity.</p>
+      </div>
+      <div class="solution-card" id="solution-card-3">
+        <span class="solution-icon" aria-hidden="true">🛡</span>
+        <h3>Why It Matters in Cybersecurity?</h3>
+        <p><span class="stat-highlight">95%</span> of security breaches leave detectable evidence in system logs. Early detection through proactive log analysis is the <strong>#1 defense</strong> against intrusion, data theft, and system compromise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▓▓▓▓ ABOUT ▓▓▓▓ -->
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container">
+    <div class="title-accent">
+      <p class="section-label">// ABOUT</p>
+      <h2 class="section-title" id="about-title">About the <span>Platform</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <!-- Project Info -->
+      <div class="about-text" id="about-project-card">
+        <h3>📡 Project Overview</h3>
+        <p id="about-content-text">{{ about_text }}</p>
+
+        <div class="tech-badges" style="margin-top:1.5rem;">
+          <span class="tech-badge">🐍 Python</span>
+          <span class="tech-badge">🌐 Flask</span>
+          <span class="tech-badge">⚡ JavaScript</span>
+          <span class="tech-badge">🔐 Cybersecurity</span>
+          <span class="tech-badge">🎨 CSS3</span>
+          <span class="tech-badge">🏗 HTML5</span>
+        </div>
+      </div>
+
+      <!-- Developer Card -->
+      <div class="dev-card" id="about-dev-card">
+        <div class="dev-avatar" aria-label="Developer avatar">👨‍💻</div>
+        <div class="dev-name">Security Developer</div>
+        <div class="dev-role">Full-Stack Cybersecurity Engineer</div>
+        <div class="dev-institution">Cybersecurity & Computer Science</div>
+        <div class="tech-badges">
+          <span class="tech-badge">Log Analysis</span>
+          <span class="tech-badge">Threat Detection</span>
+          <span class="tech-badge">SIEM Tools</span>
+          <span class="tech-badge">Network Security</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▓▓▓▓ CONTACT ▓▓▓▓ -->
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="title-accent">
+      <p class="section-label">// CONTACT</p>
+      <h2 class="section-title" id="contact-title">Establish <span>Connection</span></h2>
+    </div>
+    <p style="color:var(--text-dim);font-size:0.95rem;margin-bottom:2.5rem;">
+      Have questions, feedback, or want to report a bug? Reach out below.
+    </p>
+
+    <div class="contact-grid">
+      <!-- Form -->
+      <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+        <div class="form-group">
+          <input type="text"  id="contact-name"    name="name"    placeholder=" " required autocomplete="name" />
+          <label for="contact-name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="contact-email-field"   name="email"   placeholder=" " required autocomplete="email" />
+          <label for="contact-email-field">Email Address</label>
+        </div>
+        <div class="form-group">
+          <input type="text"  id="contact-subject" name="subject" placeholder=" " required />
+          <label for="contact-subject">Subject</label>
+        </div>
+        <div class="form-group">
+          <textarea id="contact-message" name="message" placeholder=" " required rows="4"></textarea>
+          <label for="contact-message">Message</label>
+        </div>
+        <button type="submit" class="btn-neon" id="contact-submit-btn" style="width:100%;justify-content:center;">
+          📡 TRANSMIT MESSAGE
+        </button>
+      </form>
+
+      <!-- Info cards -->
+      <div class="contact-info">
+        <div class="contact-info-card" id="contact-email-card">
+          <span class="contact-icon" aria-hidden="true">📧</span>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value" id="contact-email-val">admin@loganalyzer.sec</div>
+          </div>
+        </div>
+        <div class="contact-info-card" id="contact-github-card">
+          <span class="contact-icon" aria-hidden="true">💻</span>
+          <div>
+            <div class="contact-detail-label">GitHub</div>
+            <div class="contact-detail-value" id="contact-github-val">github.com/loganalyzer</div>
+          </div>
+        </div>
+        <div class="contact-info-card" id="contact-location-card">
+          <span class="contact-icon" aria-hidden="true">📍</span>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value" id="contact-location-val">Cyberspace, Internet</div>
+          </div>
+        </div>
+        <div class="contact-info-card" id="contact-status-card" style="border-color:rgba(0,255,136,0.4);">
+          <span class="contact-icon" aria-hidden="true">🟢</span>
+          <div>
+            <div class="contact-detail-label">System Status</div>
+            <div class="contact-detail-value">
+              <span class="status-dot" aria-hidden="true"></span>
+              &nbsp; All Systems Operational
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▓▓▓▓ FOOTER ▓▓▓▓ -->
+<footer role="contentinfo">
+  <div class="container">
+    <p class="footer-text">
+      <span class="footer-accent">LOG ANALYZER PLATFORM</span> &copy; 2024 |
+      Built for Cybersecurity Education &amp; Research
+    </p>
+    <nav class="footer-socials" aria-label="Social links">
+      <a href="#" aria-label="GitHub" id="footer-github">🐙</a>
+      <a href="#" aria-label="Twitter/X" id="footer-twitter">🐦</a>
+      <a href="#" aria-label="LinkedIn" id="footer-linkedin">💼</a>
+      <a href="/admin" aria-label="Admin panel" id="footer-admin" style="font-size:1rem;font-family:'Share Tech Mono',monospace;letter-spacing:1px;color:var(--text-dim);opacity:0.4;">🔐 ADMIN</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Log Analyzer Platform — Admin Control Panel" />
+  <title>Admin Panel | Log Analyzer Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+{% if page == 'login' %}
+<!-- ════════════════════════════════
+     ADMIN LOGIN PAGE
+     ════════════════════════════════ -->
+<div class="admin-login-page" role="main">
+  <canvas id="admin-matrix-canvas" aria-hidden="true"></canvas>
+
+  <div class="login-card" id="login-card" role="dialog" aria-labelledby="login-heading" aria-modal="true">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="login-error" role="alert" aria-live="assertive">
+            🔴 {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <span class="login-logo" aria-hidden="true">🔐</span>
+    <h1 class="login-title" id="login-heading">ADMIN ACCESS</h1>
+    <p class="login-sub">Log Analyzer Platform — Secure Control Panel</p>
+
+    <form method="POST" action="/admin/login" class="login-form" id="admin-login-form" novalidate>
+      <div class="form-group" style="margin-bottom:1.2rem;text-align:left;">
+        <label for="admin-password">ACCESS CODE</label>
+        <input
+          type="password"
+          id="admin-password"
+          name="password"
+          placeholder="Enter access code..."
+          autocomplete="current-password"
+          required
+          aria-required="true"
+          aria-describedby="login-hint"
+        />
+      </div>
+      <p id="login-hint" style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:var(--text-dim);letter-spacing:1px;margin-bottom:1rem;opacity:0.6;">
+        ⚠ Authorized personnel only. All access is logged.
+      </p>
+      <button type="submit" class="btn-neon" id="login-submit-btn" style="width:100%;justify-content:center;letter-spacing:4px;">
+        🔓 AUTHENTICATE
+      </button>
+    </form>
+
+    <div style="margin-top:1.5rem;">
+      <a href="/" style="font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--text-dim);text-decoration:none;letter-spacing:2px;transition:color 0.25s ease;"
+         onmouseover="this.style.color='var(--neon-green)'" onmouseout="this.style.color='var(--text-dim)'">
+        ← RETURN TO PLATFORM
+      </a>
+    </div>
+  </div>
+</div>
+
+{% elif page == 'dashboard' %}
+<!-- ════════════════════════════════
+     ADMIN DASHBOARD
+     ════════════════════════════════ -->
+<div class="admin-dashboard" role="main">
+  <canvas id="admin-matrix-canvas-dash" aria-hidden="true"></canvas>
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" role="navigation" aria-label="Admin navigation">
+    <div class="sidebar-logo">
+      <span class="shield" aria-hidden="true">🛡</span>
+      LOG.ANALYZER<br/>
+      <span style="font-size:0.65rem;opacity:0.5;letter-spacing:1px;">ADMIN CONSOLE</span>
+    </div>
+
+    <ul class="sidebar-nav" role="list">
+      <li>
+        <a href="#" data-panel="panel-overview" id="sidebar-overview" role="button" tabindex="0" aria-current="page">
+          <span class="sidebar-icon" aria-hidden="true">📊</span> Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="#" data-panel="panel-about" id="sidebar-about" role="button" tabindex="0">
+          <span class="sidebar-icon" aria-hidden="true">📝</span> Edit About
+        </a>
+      </li>
+      <li>
+        <a href="#" data-panel="panel-contact" id="sidebar-contact" role="button" tabindex="0">
+          <span class="sidebar-icon" aria-hidden="true">📡</span> Edit Contact
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="/admin/logout" id="sidebar-logout" aria-label="Logout from admin panel">
+        <span aria-hidden="true">🔴</span> LOGOUT
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 id="admin-panel-title">DASHBOARD OVERVIEW</h1>
+      <div class="last-login">
+        Last login: <span style="color:var(--neon-green);">{{ last_login }}</span>
+      </div>
+    </header>
+
+    <!-- ─── PANEL 1: OVERVIEW ──────────────────────────────── -->
+    <section class="admin-panel" id="panel-overview" aria-label="Dashboard overview" role="region">
+
+      <div class="admin-stats">
+        <div class="admin-stat-card" id="admin-stat-analyses">
+          <div class="admin-stat-value">{{ total_analyses }}</div>
+          <div class="admin-stat-label">Analyses Run</div>
+        </div>
+        <div class="admin-stat-card" id="admin-stat-status">
+          <div class="admin-stat-value" style="font-size:1.4rem;">
+            <span class="status-dot" aria-hidden="true"></span> ONLINE
+          </div>
+          <div class="admin-stat-label">System Status</div>
+        </div>
+        <div class="admin-stat-card" id="admin-stat-login">
+          <div class="admin-stat-value" style="font-size:1.1rem;color:var(--neon-blue);">{{ last_login }}</div>
+          <div class="admin-stat-label">Last Login</div>
+        </div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="card" style="margin-top:0;" id="admin-activity-card">
+        <h2 style="font-family:'Share Tech Mono',monospace;font-size:0.9rem;color:var(--neon-blue);letter-spacing:2px;margin-bottom:1rem;">
+          RECENT ANALYSIS ACTIVITY
+        </h2>
+        {% if activity_log %}
+          <table class="activity-table" role="table" aria-label="Recent analysis activity">
+            <thead>
+              <tr>
+                <th scope="col">TIMESTAMP</th>
+                <th scope="col">LINES</th>
+                <th scope="col">SUSPICIOUS</th>
+                <th scope="col">CRITICAL</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in activity_log %}
+              <tr>
+                <td>{{ entry.time }}</td>
+                <td style="color:var(--neon-blue);">{{ entry.total_lines }}</td>
+                <td style="color:var(--neon-yellow);">{{ entry.total_suspicious }}</td>
+                <td style="color:var(--neon-red);">{{ entry.critical_count }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p style="color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-size:0.85rem;text-align:center;padding:1.5rem;">
+            No analysis activity recorded yet. Run your first scan on the main platform.
+          </p>
+        {% endif %}
+      </div>
+
+      <div style="margin-top:1.5rem;text-align:center;">
+        <a href="/" class="btn-outline" id="goto-platform-btn">← GO TO PLATFORM</a>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 2: EDIT ABOUT ────────────────────────────── -->
+    <section class="admin-panel" id="panel-about" aria-label="Edit about section" role="region">
+      <h2 style="font-family:'Share Tech Mono',monospace;font-size:1rem;color:var(--neon-green);letter-spacing:3px;margin-bottom:1.5rem;">
+        EDIT ABOUT SECTION
+      </h2>
+
+      <div class="edit-grid">
+        <!-- Editor -->
+        <div class="card" id="about-editor-card">
+          <p class="edit-panel-title">// EDIT CONTENT</p>
+          <textarea
+            id="admin-about-textarea"
+            class="admin-textarea"
+            aria-label="About section content editor"
+            rows="10"
+          >{{ content.about }}</textarea>
+
+          <div class="admin-save-row">
+            <button class="btn-neon" id="save-about-btn" aria-label="Save about section">💾 SAVE CHANGES</button>
+            <span class="save-status" id="save-about-status" role="status" aria-live="polite">✅ Saved successfully!</span>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-pane" id="about-preview-pane" aria-label="About content preview">
+          <p class="edit-panel-title">// LIVE PREVIEW</p>
+          <p id="about-preview">{{ content.about }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 3: EDIT CONTACT ──────────────────────────── -->
+    <section class="admin-panel" id="panel-contact" aria-label="Edit contact details" role="region">
+      <h2 style="font-family:'Share Tech Mono',monospace;font-size:1rem;color:var(--neon-green);letter-spacing:3px;margin-bottom:1.5rem;">
+        EDIT CONTACT DETAILS
+      </h2>
+
+      <div class="card" style="max-width:640px;" id="contact-editor-card">
+        <p class="edit-panel-title">// CONTACT INFORMATION</p>
+
+        <label class="admin-input-label" for="admin-email">Email Address</label>
+        <input type="email" class="admin-input" id="admin-email" value="{{ content.contact_email }}"
+               aria-label="Contact email" placeholder="contact@example.com" />
+
+        <label class="admin-input-label" for="admin-phone">Phone Number</label>
+        <input type="text" class="admin-input" id="admin-phone" value="{{ content.contact_phone }}"
+               aria-label="Contact phone" placeholder="+1 (555) 000-0000" />
+
+        <label class="admin-input-label" for="admin-location">Location</label>
+        <input type="text" class="admin-input" id="admin-location" value="{{ content.contact_location }}"
+               aria-label="Contact location" placeholder="City, Country" />
+
+        <label class="admin-input-label" for="admin-github">GitHub URL</label>
+        <input type="url" class="admin-input" id="admin-github" value="{{ content.contact_github }}"
+               aria-label="GitHub URL" placeholder="https://github.com/username" />
+
+        <div class="admin-save-row">
+          <button class="btn-neon" id="save-contact-btn" aria-label="Save contact information">💾 SAVE CONTACT INFO</button>
+          <span class="save-status" id="save-contact-status" role="status" aria-live="polite">✅ Saved!</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+{% endif %}
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
